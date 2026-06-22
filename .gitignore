@@ -1,0 +1,34 @@
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+#Build output
+out/
+dist/
+
+#VSCode extension packaging
+*.vsix
+
+#OS File
+.DS_Store
+Thumbs.db
+
+#IDE/Editor
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+
+#Logs
+logs
+*.log
+
+#Environment / secrets
+.env
+.env.local
+.env.*.local
+
+#TypeScript cache
+*.tsbuildinfo

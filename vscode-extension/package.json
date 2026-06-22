@@ -1,0 +1,87 @@
+{
+  "name": "vibecode",
+  "displayName": "VibeCode",
+  "description": "AI coding assistant with code context and apply",
+  "version": "1.18.0",
+  "publisher": "Ndeen16",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vibecode.openChat",
+        "title": "Open VibeCode Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "vibecode.sendCodeContext",
+        "title": "Send to VibeCode",
+        "icon": "$(send)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "vibecode.sendCodeContext",
+          "when": "editorTextFocus && !editorReadonly && editorHasSelection",
+          "group": "vibecode@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "vibecode.openChat",
+          "when": "true"
+        },
+        {
+          "command": "vibecode.sendCodeContext",
+          "when": "editorTextFocus"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "VibeCode",
+      "properties": {
+        "vibecode.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your API key for Groq/OpenRouter/Google",
+          "scope": "application",
+          "markdownDescription": "Get key from [Groq](https://console.groq.com/keys) or [OpenRouter](https://openrouter.ai/keys)"
+        },
+        "vibecode.aiProvider": {
+          "type": "string",
+          "default": "groq",
+          "enum": ["groq", "openrouter", "google"],
+          "description": "AI provider to use"
+        },
+        "vibecode.model": {
+          "type": "string",
+          "default": "llama-3.1-8b-instant",
+          "description": "Model name for the selected provider"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint . --ext ts",
+    "test": "npm run compile && node ./dist/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/node": "18.x",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.2"
+  }
+}
